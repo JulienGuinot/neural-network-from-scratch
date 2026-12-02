@@ -1,5 +1,15 @@
-from neuron import Neuron
+from src.neuron import Neuron
 
+class Layer: 
+    
+    
+    def __init__(self) :
+        self.neuron_count = 0
+        self.input_size = 0
+    def forward(self, inputs) :
+        return inputs
+    def backward(self, grad_output) : 
+        return grad_output
 
 
 class Dense :
@@ -8,6 +18,13 @@ class Dense :
             Neuron(input_size)
             for _ in range(neuron_count)
         ]
+        
+        
+        # on en a besoin pour compter les params dans model
+        self.input_size = input_size
+        self.neuron_count = neuron_count
+
+
 
     def forward(self, inputs) :
         return [neuron.forward(inputs) for neuron in self.neurons]
@@ -51,4 +68,3 @@ class Dense :
 #
 #print(layer.forward(inputs))
 #print(layer.backward(grad_output))
-

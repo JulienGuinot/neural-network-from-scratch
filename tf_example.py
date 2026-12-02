@@ -1,9 +1,8 @@
 
+import tensorflow as tf
 
-
-model =tf.keras.Sequential([
+model = tf.keras.Sequential([
     tf.keras.Input(shape=(128,128,3)),
-    tf.keras.Input(shape=(128, 128, 3)),
     tf.keras.layers.RandomFlip(mode="horizontal"),
     tf.keras.layers.RandomTranslation(0.2,0.2)
     # tf.keras.layers.Rescaling(1./255), # Redundant, already done in preprocess

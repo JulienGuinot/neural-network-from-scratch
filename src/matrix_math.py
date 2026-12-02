@@ -1,5 +1,5 @@
 
-class MatriceMath :
+class MatrixMath :
     def __init__(self):
         return
     

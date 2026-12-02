@@ -130,10 +130,10 @@ vraies données.
 | `[1, 0]` | 1      |
 | `[1, 1]` | 0      |
 
-- [ ] Réseau : `Dense(2, 8) -> ReLU -> Dense(8, 2) -> Softmax`
-- [ ] Boucle : forward, coût, backward (couches en ordre inverse), `step`, `zero_grad`
-- [ ] Afficher le coût moyen toutes les 100 epochs
-- [ ] Le coût tend vers 0 et les 4 prédictions sont justes
+- [x] Réseau : `Dense(2, 8) -> ReLU -> Dense(8, 2) -> Softmax`
+- [x] Boucle : forward, coût, backward (couches en ordre inverse), `step`, `zero_grad`
+- [x] Afficher le coût moyen toutes les 100 epochs
+- [x] Le coût tend vers 0 et les 4 prédictions sont justes
 
 Si le coût stagne, le problème vient presque toujours de l'étape 3.
 
@@ -142,26 +142,50 @@ Si le coût stagne, le problème vient presque toujours de l'étape 3.
 Fichiers disponibles sur le dépôt GitHub `zalandoresearch/fashion-mnist`, dans
 le dossier `data/fashion`.
 
-- [ ] Télécharger les 4 fichiers `.gz` (images et labels, entraînement et test)
-- [ ] `load_images(path)` : en-tête de 16 octets lu avec `struct.unpack('>IIII', ...)`, puis 784 octets par image
-- [ ] `load_labels(path)` : en-tête de 8 octets lu avec `'>II'`, puis 1 octet par label
-- [ ] Normaliser les pixels en divisant par 255
-- [ ] Test : 60 000 images d'entraînement et 10 000 de test, chacune de longueur 784
+- [x] Télécharger les 4 fichiers `.gz` (images et labels, entraînement et test)
+- [x] `load_images(path)` : en-tête de 16 octets lu avec `struct.unpack('>IIII', ...)`, puis 784 octets par image
+- [x] `load_labels(path)` : en-tête de 8 octets lu avec `'>II'`, puis 1 octet par label
+- [x] Normaliser les pixels en divisant par 255
+- [x] Test : 60 000 images d'entraînement et 10 000 de test, chacune de longueur 784
 
 ## Étape 7 : Entraînement
 
-- [ ] Réseau : `Dense(784, 64) -> ReLU -> Dense(64, 10) -> Softmax`
-- [ ] Mélanger les indices à chaque epoch avec `random.shuffle`
-- [ ] Mini-batches de 32 : forward et backward sur chaque exemple, puis un seul `step` et `zero_grad`
+- [x] Réseau : `Dense(784, 64) -> ReLU -> Dense(64, 10) -> Softmax`
+- [x] Mélanger les indices à chaque epoch avec `random.shuffle`
+- [x] Mini-batches de 32 : forward et backward sur chaque exemple, puis un seul `step` et `zero_grad`
 - [ ] Afficher le coût moyen à chaque epoch
-- [ ] Premier essai sur 5 000 images
+- [x] Premier essai sur 5 000 images : 3min13s - acc : 0.648 
 - [ ] Entraînement sur le jeu complet
 
 ## Étape 8 : Évaluation
 
-- [ ] `accuracy(network, images, labels)` : proportion d'images où `argmax(probs) == label`
+- [x] `accuracy(network, images, labels)` : proportion d'images où `argmax(probs) == label`
 - [ ] Afficher la précision sur le jeu de test après chaque epoch
-- [ ] **Objectif atteint : précision supérieure ou égale à 80 %**
+- [x] **Objectif atteint : précision supérieure ou égale à 80 %**
+
+
+A peine: 54 minutes de training, sur 10K examples, et test sur 2K5.
+
+params : 50816
+accuracy : 0.8072
+
+A noter qu'une autre version du modèle ayant deux fois moins de neurones sur la premiere couche dense, 
+et donc seulement 25K params (contre 50K ce modèle). et en 10 epoch le modèle est parvenu à atteindre 
+une précision de 0.784. L'ecart entre le nombre de params n'a pas eu autant d'impact sur la précision 
+du modèle, que sur le temps d'entrainement (x2).
+
+
+
+```
+model = Model([
+    Dense(784, 64),
+    ReLU(),
+    Dense(64, 10),
+    Softmax()
+])
+
+```
+
 
 ---
 
