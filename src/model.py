@@ -48,8 +48,6 @@ class Model:
     
     
     def train(self, x, y, epochs, batch_size=32, shuffle=False, status_every = 10): 
-        print("Starting training...")
-            
         index = list(range(len(x)))
         
         for epoch in range(epochs) : 
